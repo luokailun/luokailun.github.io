@@ -1,0 +1,165 @@
+{
+  "checked_on": "2026-12-07",
+  "publications": [
+    {
+      "year": 2025,
+      "title": "A Syntactic Approach to Computing Complete and Sound Abstraction in the Situation Calculus",
+      "authors": [
+        "Liangda Fang",
+        "Xiaoman Wang",
+        "Zhang Chen",
+        "Kailun Luo",
+        "Zhenhe Cui",
+        "Quanlong Guan"
+      ],
+      "venue": "AAAI 2025",
+      "doi": "10.1609/aaai.v39i14.33635",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/view/33635",
+      "pdf": "https://arxiv.org/pdf/2412.11217",
+      "arxiv": "https://arxiv.org/abs/2412.11217",
+      "first_author": false,
+      "corresponding_author": false,
+      "corresponding_authors": [
+        "Quanlong Guan"
+      ],
+      "evidence": "Official AAAI indexed PDF header and arXiv v3 page 1: Quanlong Guan alone has *, footnote *Corresponding author. Kailun Luo fourth, no equal-contribution marker."
+    },
+    {
+      "year": 2023,
+      "title": "Automated Verification of Propositional Agent Abstraction for Classical Planning via CTLK Model Checking",
+      "authors": [
+        "Kailun Luo"
+      ],
+      "venue": "AAAI 2023",
+      "doi": "10.1609/aaai.v37i5.25796",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/view/25796",
+      "pdf": "https://ojs.aaai.org/index.php/AAAI/article/download/25796/25568",
+      "first_author": true,
+      "sole_author": true,
+      "corresponding_author": null,
+      "evidence": "Official AAAI indexed PDF page 1 lists only Kailun Luo. Treat sole author as First Author per user instruction; do not infer corresponding author from sole authorship."
+    },
+    {
+      "year": 2023,
+      "title": "AIDTF: Adversarial training framework for network intrusion detection",
+      "authors": [
+        "Wen Ding Xiong",
+        "Kai Lun Luo",
+        "Rui Li"
+      ],
+      "venue": "Computers & Security 128, 103141",
+      "doi": "10.1016/j.cose.2023.103141",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0167404823000512",
+      "first_author": false,
+      "corresponding_author": false,
+      "evidence": "Official Elsevier indexed article confirms title, order, venue and DOI. Correspondence footnotes not available in retrieved text; keep bold name only, correspondence pending. Name is printed Kai Lun Luo by publisher; user Kailun Luo should be highlighted, preserving publisher spelling if desired. User explicitly confirmed on 2026-12-07 that Kailun Luo is NOT the corresponding author."
+    },
+    {
+      "year": 2022,
+      "title": "Automated Synthesis of Generalized Invariant Strategies via Counterexample-Guided Strategy Refinement",
+      "authors": [
+        "Kailun Luo",
+        "Yongmei Liu"
+      ],
+      "venue": "AAAI 2022",
+      "doi": "10.1609/aaai.v36i5.20523",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/view/20523",
+      "pdf": "https://cdn.aaai.org/ojs/20523/20523-13-24536-1-2-20220628.pdf",
+      "first_author": true,
+      "corresponding_author": false,
+      "corresponding_authors": [
+        "Yongmei Liu"
+      ],
+      "evidence": "Official AAAI PDF page 1: Kailun Luo first, Yongmei Liu 2* with *Corresponding author. No equal contribution marker."
+    },
+    {
+      "year": 2021,
+      "title": "A Uniform Abstraction Framework for Generalized Planning",
+      "authors": [
+        "Zhenhe Cui",
+        "Yongmei Liu",
+        "Kailun Luo"
+      ],
+      "venue": "IJCAI 2021",
+      "doi": "10.24963/ijcai.2021/253",
+      "url": "https://www.ijcai.org/proceedings/2021/253",
+      "pdf": "https://ijcai.org/proceedings/2021/0253.pdf",
+      "first_author": false,
+      "corresponding_author": false,
+      "corresponding_authors": [
+        "Yongmei Liu"
+      ],
+      "evidence": "Official proceedings and PDF page 1: Zhenhe Cui1, Yongmei Liu1*, Kailun Luo2, footnote *Corresponding Author."
+    },
+    {
+      "year": 2020,
+      "title": "Agent Abstraction via Forgetting in the Situation Calculus",
+      "authors": [
+        "Kailun Luo",
+        "Yongmei Liu",
+        "Yves Lespérance",
+        "Ziliang Lin"
+      ],
+      "venue": "ECAI 2020",
+      "doi": "10.3233/FAIA200170",
+      "url": "https://doi.org/10.3233/FAIA200170",
+      "pdf": "https://ymliu-sysu.github.io/papers/ECAI20.pdf",
+      "first_author": true,
+      "corresponding_author": false,
+      "corresponding_authors": [
+        "Yongmei Liu"
+      ],
+      "evidence": "Author-hosted final IOS Press PDF page 1: Kailun Luo1 first, Yongmei Liu*1, corresponding footnote. Page 809, DOI printed."
+    },
+    {
+      "year": 2019,
+      "title": "Automatic Verification of FSA Strategies via Counterexample-Guided Local Search for Invariants",
+      "authors": [
+        "Kailun Luo",
+        "Yongmei Liu"
+      ],
+      "venue": "IJCAI 2019",
+      "doi": "10.24963/ijcai.2019/251",
+      "url": "https://www.ijcai.org/proceedings/2019/251",
+      "pdf": "https://www.ijcai.org/proceedings/2019/0251.pdf",
+      "first_author": true,
+      "corresponding_author": false,
+      "corresponding_authors": [
+        "Yongmei Liu"
+      ],
+      "evidence": "Official proceedings and indexed PDF page 1: Kailun Luo and Yongmei Liu*, footnote *Corresponding author."
+    }
+  ],
+  "notes": [
+    "No verified co-first-authorship for these seven papers.",
+    "Do not label Kailun Luo corresponding for any of the seven based on available evidence. AIDTF confirmed non-corresponding by user; single-author AAAI2023 no explicit corresponding marker.",
+    "AAAI OJS pages may show anti-bot access denied to automated checks, but article URLs and PDF identifiers are genuine publisher records."
+  ],
+  "latest": {
+    "title": "Verification-Guided Abstraction Generation with Large Language Models for Generalized Planning",
+    "authors": [
+      "Zhenhe Cui",
+      "Huaxiang Xia",
+      "Hangjun Shen",
+      "Kailun Luo",
+      "Yong He",
+      "Wei Liang"
+    ],
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Poster)",
+    "corresponding_author": true,
+    "first_author": false,
+    "official": "https://neurips.cc/virtual/2026/poster/155607",
+    "early_preprint": "https://arxiv.org/abs/2602.10485",
+    "evidence": "Official NeurIPS 2026 listing and author-supplied accepted manuscript, page 1, sole asterisk on Kailun Luo: Corresponding author. No equal-contribution designation. Official metadata renders final author as LiangWei; manuscript and preprint spell Wei Liang.",
+    "unverified": "OpenReview decision could not be independently retrieved; final proceedings DOI/pages not confirmed."
+  },
+  "profile_sources": [
+    "Author-supplied CV dated 2026-06-10",
+    "Original repository homepage at 496fb0a4905ccc8c5996ff03f840027efa08c8a9"
+  ],
+  "updates": [
+    "AIDTF: user confirmed Kailun Luo is not corresponding author on 2026-12-07.",
+    "Teaching materials removed at user request, 2026-12-07. Conference presentation slides retained."
+  ]
+}
