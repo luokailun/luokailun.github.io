@@ -127,54 +127,80 @@
     {
       "id": "verification",
       "title": [
-        "Neural network verification",
-        "神经网络验证"
+        "Robustness & neural network verification",
+        "鲁棒性与神经网络验证"
       ],
       "intro": [
-        "From constraints to certified bounds. For the α,β-CROWN line, read CROWN first, then choose α-CROWN or β-CROWN for a deeper study.",
-        "从约束求解到可证明的输出界。关注 α,β-CROWN 的同学，可先了解 CROWN，再选择 α-CROWN 或 β-CROWN 深入阅读。"
+        "Start with FGSM to understand adversarial examples, then use ReluVal to learn verification through intervals and concrete examples. The original CROWN paper is an optional next step; choose one core paper for your presentation.",
+        "先从 FGSM 理解对抗样本，再通过 ReluVal 的区间运算与具体例子学习验证。原始 CROWN 作为进一步选读；报告仍只需精读其中一篇，并结合相关工作。"
       ],
       "background": [
-        "Useful background: linear algebra, optimization, ReLU networks, and basic logic. The technical proofs are more demanding.",
-        "建议基础：线性代数、优化、ReLU 网络与逻辑基础。该组证明部分难度较高。"
-      ],
-      "tool": [
-        "https://github.com/Verified-Intelligence/alpha-beta-CROWN",
-        "α,β-CROWN · official implementation",
-        "α,β-CROWN · 官方实现"
+        "Useful background: neural-network basics, derivatives, and simple interval arithmetic. For a first presentation, emphasize the main idea and a worked example; CROWN’s full derivations are more demanding.",
+        "建议基础：神经网络、导数与简单区间运算。初次报告可重点讲清核心思路与一个具体例子；CROWN 的完整推导难度较高。"
       ],
       "papers": [
         {
-          "id": "reluplex",
-          "short": "Reluplex",
-          "title": "Reluplex: An Efficient SMT Solver for Verifying Deep Neural Networks",
-          "authors": "Guy Katz et al.",
-          "venue": "CAV 2017",
+          "id": "fgsm",
+          "short": "FGSM",
+          "title": "Explaining and Harnessing Adversarial Examples",
+          "authors": "Ian J. Goodfellow, Jonathon Shlens, and Christian Szegedy",
+          "venue": "ICLR 2015",
           "level": [
-            "Foundational · advanced",
-            "基础代表作 · 进阶"
+            "Recommended starting point · introductory",
+            "优先推荐入门"
           ],
           "focus": [
-            "Formulate a neural-network property as a constraint problem and follow how ReLU constraints are handled during verification.",
-            "将神经网络性质写成约束问题，理解验证过程中如何处理 ReLU 约束。"
+            "A classic introduction to adversarial examples. Follow the linear explanation and the one-step gradient-sign attack (FGSM). This is background on robustness and attacks, rather than a verification algorithm.",
+            "从这篇经典论文理解对抗样本，重点看线性解释与一步梯度符号攻击（FGSM）。它介绍鲁棒性与攻击的基础，为理解后续的验证方法做准备。"
           ],
           "question": [
-            "How does a proof over an input region differ from testing examples? What does a counterexample show?",
-            "对整个输入区域的证明与测试样例有什么区别？一个反例能说明什么？"
+            "Why can a small input change alter a prediction? If FGSM fails to find an adversarial example, what can you conclude—and what remains unknown?",
+            "为什么很小的输入变化会改变预测？如果 FGSM 没找到对抗样本，能得出什么结论，又有哪些问题仍不确定？"
           ],
           "links": [
             [
               "Paper",
               "论文",
-              "https://arxiv.org/abs/1702.01135"
-            ],
-            [
-              "Publisher",
-              "出版页面",
-              "https://doi.org/10.1007/978-3-319-63387-9_5"
+              "https://arxiv.org/abs/1412.6572"
             ]
           ],
           "related": [
+            "reluval",
+            "crown"
+          ]
+        },
+        {
+          "id": "reluval",
+          "short": "ReluVal",
+          "title": "Formal Security Analysis of Neural Networks using Symbolic Intervals",
+          "authors": "Shiqi Wang et al.",
+          "venue": "USENIX Security 2018",
+          "level": [
+            "Verification foundations · intermediate",
+            "验证基础 · 中等"
+          ],
+          "focus": [
+            "Enter verification through interval arithmetic and the paper’s small worked examples. See how retaining symbolic expressions reduces the overestimation caused by treating dependent quantities independently.",
+            "从区间运算和论文中的小例子入手理解验证：保留符号表达式，如何减少把相互依赖的量当作独立量时产生的过度估计。"
+          ],
+          "question": [
+            "For x between 0 and 1, compare evaluating 2x − x with ordinary intervals and with symbolic expressions. Why does preserving the shared x help?",
+            "当 x 在 0 到 1 之间时，分别用普通区间与符号表达式计算 2x − x。保留共同的 x 为什么有帮助？"
+          ],
+          "links": [
+            [
+              "Paper & talk",
+              "论文与报告",
+              "https://www.usenix.org/conference/usenixsecurity18/presentation/wang-shiqi"
+            ],
+            [
+              "PDF",
+              "PDF",
+              "https://www.usenix.org/system/files/conference/usenixsecurity18/sec18-wang_0.pdf"
+            ]
+          ],
+          "related": [
+            "fgsm",
             "crown"
           ]
         },
@@ -185,16 +211,16 @@
           "authors": "Huan Zhang et al.",
           "venue": "NeurIPS 2018",
           "level": [
-            "Start here · advanced",
-            "建议起点 · 进阶"
+            "Optional extension · advanced",
+            "进阶选读"
           ],
           "focus": [
-            "Learn how sound bounds on activation functions can be propagated to certify robustness over an input region.",
-            "理解如何构造激活函数的可靠界，并通过界传播认证输入区域内的鲁棒性。"
+            "The one CROWN-family paper on this list. Focus on how linear bounds around activations lead to a robustness certificate; use a simple ReLU sketch to explain the idea.",
+            "本清单仅保留这一篇 CROWN 系列论文。重点理解如何用激活函数的线性界得到鲁棒性证书，可用一张简单的 ReLU 示意图说明思路。"
           ],
           "question": [
-            "Can you work through the bounds of a small network and explain where looseness enters?",
-            "能否手算一个小网络的上下界，并说明松弛误差从哪里产生？"
+            "What would a certificate establish that an unsuccessful attack cannot? How does the quality of the activation bounds affect the conclusion?",
+            "鲁棒性证书能说明哪些“攻击没有成功”无法说明的事情？激活函数上下界的松紧如何影响结论？"
           ],
           "links": [
             [
@@ -204,75 +230,17 @@
             ]
           ],
           "related": [
+            "reluval",
+            "fgsm"
+          ],
+          "aliases": [
             "alpha-crown",
             "beta-crown"
           ]
-        },
-        {
-          "id": "alpha-crown",
-          "short": "α-CROWN",
-          "title": "Fast and Complete: Enabling Complete Neural Network Verification with Rapid and Massively Parallel Incomplete Verifiers",
-          "authors": "Kaidi Xu et al.",
-          "venue": "ICLR 2021",
-          "level": [
-            "Advanced",
-            "进阶"
-          ],
-          "focus": [
-            "Study optimized linear bounds and their integration with branch-and-bound for complete verification.",
-            "理解线性界的优化，以及它们如何与分支定界结合，实现完备验证。"
-          ],
-          "question": [
-            "What is incomplete about a bound-based verifier, and what extra machinery is needed for completeness?",
-            "基于界的验证器为什么可能不完备？补足完备性需要哪些机制？"
-          ],
-          "links": [
-            [
-              "Paper",
-              "论文",
-              "https://arxiv.org/abs/2011.13824"
-            ],
-            [
-              "OpenReview",
-              "OpenReview",
-              "https://openreview.net/forum?id=nVZtXBI6LNn"
-            ]
-          ],
-          "related": [
-            "crown",
-            "beta-crown"
-          ]
-        },
-        {
-          "id": "beta-crown",
-          "short": "β-CROWN",
-          "title": "Beta-CROWN: Efficient Bound Propagation with Per-neuron Split Constraints for Neural Network Robustness Verification",
-          "authors": "Shiqi Wang et al.",
-          "venue": "NeurIPS 2021",
-          "level": [
-            "Advanced",
-            "进阶"
-          ],
-          "focus": [
-            "Understand how neuron split constraints are incorporated into bound propagation during branch-and-bound.",
-            "理解如何在分支定界过程中，将神经元分裂约束纳入界传播。"
-          ],
-          "question": [
-            "What information from a split can a verifier lose, and how does β-CROWN retain it?",
-            "验证器可能丢失分裂操作产生的什么信息？β-CROWN 如何保留这些信息？"
-          ],
-          "links": [
-            [
-              "Proceedings",
-              "正式论文",
-              "https://proceedings.neurips.cc/paper_files/paper/2021/hash/fac7fead96dafceaf80c1daffeae82a4-Abstract.html"
-            ]
-          ],
-          "related": [
-            "crown",
-            "alpha-crown"
-          ]
         }
+      ],
+      "aliases": [
+        "reluplex"
       ]
     },
     {
