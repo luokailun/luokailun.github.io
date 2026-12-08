@@ -127,100 +127,150 @@
     {
       "id": "verification",
       "title": [
-        "Robustness & neural network verification",
-        "鲁棒性与神经网络验证"
+        "Neural network verification: four method families",
+        "神经网络验证：四类主要方法"
       ],
       "intro": [
-        "Start with FGSM to understand adversarial examples, then use ReluVal to learn verification through intervals and concrete examples. The original CROWN paper is an optional next step; choose one core paper for your presentation.",
-        "先从 FGSM 理解对抗样本，再通过 ReluVal 的区间运算与具体例子学习验证。原始 CROWN 作为进一步选读；报告仍只需精读其中一篇，并结合相关工作。"
+        "Organized in four parts: exact constraint solving, abstract interpretation, linear-relaxation bound propagation, and branch-and-bound. Start with Reluplex to understand the verification problem, then place your chosen paper in this broader picture. These approaches can be combined: bounds from abstract interpretation or CROWN can guide branch-and-bound.",
+        "按四部分组织：精确约束求解、抽象解释、基于线性松弛的界传播，以及分支定界。首先通过 Reluplex 理解验证问题，再将精读论文放到这一整体框架中比较。这些方法可以结合，例如用抽象解释或 CROWN 产生的界指导分支定界。"
       ],
       "background": [
-        "Useful background: neural-network basics, derivatives, and simple interval arithmetic. For a first presentation, emphasize the main idea and a worked example; CROWN’s full derivations are more demanding.",
-        "建议基础：神经网络、导数与简单区间运算。初次报告可重点讲清核心思路与一个具体例子；CROWN 的完整推导难度较高。"
+        "Useful background: linear constraints, ReLU networks, and basic optimization. For any chosen paper, explain the input set, the property being checked, and the distinction between a proof, a concrete counterexample, and an inconclusive result.",
+        "建议基础：线性约束、ReLU 网络与基础优化。无论精读哪篇，都应说明输入集合、待验证性质，并区分证明成立、找到具体反例与暂时无法判定这三种结果。"
       ],
       "papers": [
         {
-          "id": "fgsm",
-          "short": "FGSM",
-          "title": "Explaining and Harnessing Adversarial Examples",
-          "authors": "Ian J. Goodfellow, Jonathon Shlens, and Christian Szegedy",
-          "venue": "ICLR 2015",
+          "id": "reluplex",
+          "short": "Reluplex",
+          "title": "Reluplex: An Efficient SMT Solver for Verifying Deep Neural Networks",
+          "authors": "Guy Katz et al.",
+          "venue": "CAV 2017",
           "level": [
-            "Recommended starting point · introductory",
-            "优先推荐入门"
+            "Core reading · Simplex / SMT",
+            "代表论文 · Simplex／SMT"
           ],
           "focus": [
-            "A classic introduction to adversarial examples. Follow the linear explanation and the one-step gradient-sign attack (FGSM). This is background on robustness and attacks, rather than a verification algorithm.",
-            "从这篇经典论文理解对抗样本，重点看线性解释与一步梯度符号攻击（FGSM）。它介绍鲁棒性与攻击的基础，为理解后续的验证方法做准备。"
+            "Start from linear feasibility and Simplex, then study how Reluplex handles ReLU constraints through updates and case splits. Express a small network and the negation of a desired property as constraints.",
+            "从线性可行性与 Simplex 入手，理解 Reluplex 如何通过更新与分情况处理 ReLU 约束。尝试将一个小网络及待验证性质的否定写成约束。"
           ],
           "question": [
-            "Why can a small input change alter a prediction? If FGSM fails to find an adversarial example, what can you conclude—and what remains unknown?",
-            "为什么很小的输入变化会改变预测？如果 FGSM 没找到对抗样本，能得出什么结论，又有哪些问题仍不确定？"
+            "Why is ordinary Simplex insufficient for a ReLU network? What do satisfiable and unsatisfiable constraint systems mean for the property being verified?",
+            "为什么普通 Simplex 还不能直接处理 ReLU 网络？约束可满足与不可满足，分别对待验证性质意味着什么？"
           ],
           "links": [
             [
               "Paper",
               "论文",
-              "https://arxiv.org/abs/1412.6572"
+              "https://arxiv.org/abs/1702.01135"
+            ],
+            [
+              "Publisher",
+              "出版页面",
+              "https://doi.org/10.1007/978-3-319-63387-9_5"
             ]
           ],
           "related": [
-            "reluval",
-            "crown"
+            "ai2",
+            "branch-and-bound"
           ]
         },
         {
-          "id": "reluval",
-          "short": "ReluVal",
-          "title": "Formal Security Analysis of Neural Networks using Symbolic Intervals",
-          "authors": "Shiqi Wang et al.",
-          "venue": "USENIX Security 2018",
+          "id": "ai2",
+          "short": "AI²",
+          "title": "AI2: Safety and Robustness Certification of Neural Networks with Abstract Interpretation",
+          "authors": "Timon Gehr et al.",
+          "venue": "IEEE S&P 2018",
           "level": [
-            "Verification foundations · intermediate",
-            "验证基础 · 中等"
+            "Core reading · abstract interpretation",
+            "代表论文 · 抽象解释"
           ],
           "focus": [
-            "Enter verification through interval arithmetic and the paper’s small worked examples. See how retaining symbolic expressions reduces the overestimation caused by treating dependent quantities independently.",
-            "从区间运算和论文中的小例子入手理解验证：保留符号表达式，如何减少把相互依赖的量当作独立量时产生的过度估计。"
+            "Begin with the Box domain: track an interval for each neuron and propagate sets of possible values through the layers. Compare Box with the paper’s Zonotope and Polyhedra domains to understand sound overapproximation and lost correlations.",
+            "先理解 Box 抽象域：为每个神经元维护区间，并逐层传播可能取值的集合。再比较论文中的 Zonotope 与 Polyhedra，理解可靠的过近似及变量关联信息的损失。"
           ],
           "question": [
-            "For x between 0 and 1, compare evaluating 2x − x with ordinary intervals and with symbolic expressions. Why does preserving the shared x help?",
-            "当 x 在 0 到 1 之间时，分别用普通区间与符号表达式计算 2x − x。保留共同的 x 为什么有帮助？"
+            "What information can a Box abstraction lose? If the abstract output overlaps an unsafe region, does that establish a concrete counterexample?",
+            "Box 抽象会丢失哪些信息？如果抽象输出与不安全区域重叠，是否就找到了真实反例？"
           ],
           "links": [
             [
-              "Paper & talk",
-              "论文与报告",
-              "https://www.usenix.org/conference/usenixsecurity18/presentation/wang-shiqi"
+              "Author PDF",
+              "作者 PDF",
+              "https://files.sri.inf.ethz.ch/website/papers/sp2018.pdf"
             ],
             [
-              "PDF",
-              "PDF",
-              "https://www.usenix.org/system/files/conference/usenixsecurity18/sec18-wang_0.pdf"
+              "Author project",
+              "作者项目",
+              "https://safeai.ethz.ch/"
+            ],
+            [
+              "Publisher",
+              "出版页面",
+              "https://ieeexplore.ieee.org/document/8418593"
             ]
           ],
           "related": [
-            "fgsm",
+            "deeppoly",
+            "crown",
+            "reluplex"
+          ]
+        },
+        {
+          "id": "deeppoly",
+          "short": "DeepPoly",
+          "title": "An Abstract Domain for Certifying Neural Networks",
+          "authors": "Gagandeep Singh et al.",
+          "venue": "POPL 2019",
+          "level": [
+            "Related reading · relational abstract domains",
+            "延伸阅读 · 关系型抽象域"
+          ],
+          "focus": [
+            "Study a neural-network-specific abstract domain that combines polyhedral constraints with interval bounds. Focus on the affine and ReLU transformers and how they retain relationships that Box loses.",
+            "理解针对神经网络设计的抽象域：将多面体约束与区间界结合。重点阅读仿射层与 ReLU 的抽象变换，以及它们如何保留 Box 丢失的关联。"
+          ],
+          "question": [
+            "On a small network, which dependency can DeepPoly retain that independent intervals cannot? What is the trade-off between tighter bounds and analysis cost?",
+            "在一个小网络上，DeepPoly 能保留哪些独立区间无法保留的依赖？更紧的界与分析开销之间如何权衡？"
+          ],
+          "links": [
+            [
+              "Author PDF",
+              "作者 PDF",
+              "https://files.sri.inf.ethz.ch/website/papers/DeepPoly.pdf"
+            ],
+            [
+              "Publisher",
+              "出版页面",
+              "https://doi.org/10.1145/3290354"
+            ]
+          ],
+          "related": [
+            "ai2",
             "crown"
           ]
         },
         {
           "id": "crown",
           "short": "CROWN",
+          "aliases": [
+            "alpha-crown",
+            "beta-crown"
+          ],
           "title": "Efficient Neural Network Robustness Certification with General Activation Functions",
           "authors": "Huan Zhang et al.",
           "venue": "NeurIPS 2018",
           "level": [
-            "Optional extension · advanced",
-            "进阶选读"
+            "Core reading · linear-relaxation bounds",
+            "代表论文 · 线性松弛界传播"
           ],
           "focus": [
-            "The one CROWN-family paper on this list. Focus on how linear bounds around activations lead to a robustness certificate; use a simple ReLU sketch to explain the idea.",
-            "本清单仅保留这一篇 CROWN 系列论文。重点理解如何用激活函数的线性界得到鲁棒性证书，可用一张简单的 ReLU 示意图说明思路。"
+            "Read the original CROWN paper with a focus on its linear-bound formulation: bound nonlinear activations by affine functions and propagate output bounds backward. Compare the retained dependencies with Box / interval bound propagation (IBP).",
+            "精读原始 CROWN 论文中的线性界方法：用仿射函数界定非线性激活，再反向传播输出界。比较它与 Box／区间界传播（IBP）在保留依赖关系方面的差异。"
           ],
           "question": [
-            "What would a certificate establish that an unsuccessful attack cannot? How does the quality of the activation bounds affect the conclusion?",
-            "鲁棒性证书能说明哪些“攻击没有成功”无法说明的事情？激活函数上下界的松紧如何影响结论？"
+            "Sketch valid linear upper and lower bounds for one ReLU. How are they used to bound an output margin, and why can the result be tighter than independent interval propagation?",
+            "画出一个 ReLU 的有效线性上下界。如何用它们界定输出间隔？为什么可能比独立区间传播得到更紧的界？"
           ],
           "links": [
             [
@@ -230,17 +280,131 @@
             ]
           ],
           "related": [
-            "reluval",
-            "fgsm"
+            "ai2",
+            "deeppoly",
+            "branch-and-bound"
+          ]
+        },
+        {
+          "id": "branch-and-bound",
+          "short": "Branch-and-Bound",
+          "title": "A Unified View of Piecewise Linear Neural Network Verification",
+          "authors": "Rudy Bunel et al.",
+          "venue": "NeurIPS 2018",
+          "level": [
+            "Core reading · branch-and-bound",
+            "代表论文 · 分支定界"
           ],
-          "aliases": [
-            "alpha-crown",
-            "beta-crown"
+          "focus": [
+            "Use this classic paper to understand verification as global optimization: split the search space, compute bounds on subproblems, and prune regions that cannot violate the property. See how different verifiers fit this framework.",
+            "通过这篇经典论文，将验证理解为全局优化：划分搜索空间、计算子问题的界，并剪去不可能违反性质的区域。了解不同验证器如何纳入这一框架。"
+          ],
+          "question": [
+            "What can be split, how is a subproblem bounded, and when can it be pruned? How could a CROWN bound be used inside this search?",
+            "可以对什么进行分支？如何计算子问题的界，何时能够剪枝？CROWN 得到的界可以怎样用于这一搜索？"
+          ],
+          "links": [
+            [
+              "Proceedings",
+              "正式论文",
+              "https://proceedings.neurips.cc/paper/2018/hash/be53d253d6bc3258a8160556dda3e9b2-Abstract.html"
+            ],
+            [
+              "PDF",
+              "PDF",
+              "https://proceedings.neurips.cc/paper_files/paper/2018/file/be53d253d6bc3258a8160556dda3e9b2-Paper.pdf"
+            ]
+          ],
+          "related": [
+            "reluplex",
+            "crown"
           ]
         }
       ],
       "aliases": [
-        "reluplex"
+        "fgsm",
+        "reluval"
+      ],
+      "tracks": [
+        {
+          "id": "verification-exact",
+          "title": [
+            "1. Exact methods: Simplex / SMT",
+            "1. 精确方法：Simplex／SMT"
+          ],
+          "intro": [
+            "Reluplex extends Simplex to handle piecewise-linear ReLU constraints. Use it to establish the basic formulation of neural network verification.",
+            "Reluplex 在 Simplex 基础上处理分段线性的 ReLU 约束，作为理解神经网络验证问题及精确求解的第一项。"
+          ],
+          "papers": [
+            "reluplex"
+          ]
+        },
+        {
+          "id": "verification-abstract",
+          "title": [
+            "2. Abstract interpretation: Box and relational domains",
+            "2. 抽象解释：Box 与关系型抽象域"
+          ],
+          "intro": [
+            "Start with sound set propagation in AI²; use DeepPoly as a follow-up on more expressive abstract domains tailored to neural networks.",
+            "先通过 AI² 理解可靠的集合传播，再以 DeepPoly 延伸了解针对神经网络设计、表达能力更强的抽象域。"
+          ],
+          "papers": [
+            "ai2",
+            "deeppoly"
+          ]
+        },
+        {
+          "id": "verification-linear-bounds",
+          "title": [
+            "3. CROWN: linear-relaxation bound propagation",
+            "3. CROWN：基于线性松弛的界传播"
+          ],
+          "intro": [
+            "Linear relaxation based perturbation analysis (LiRPA) propagates linear bounds that preserve dependencies beyond independent intervals. CROWN is the representative paper for this part.",
+            "基于线性松弛的扰动分析（LiRPA）通过线性界保留超出独立区间的依赖关系，本部分以原始 CROWN 为代表论文。"
+          ],
+          "papers": [
+            "crown"
+          ],
+          "resource": {
+            "title": [
+              "Implementation follow-up: GPU acceleration",
+              "实现延伸：GPU 加速"
+            ],
+            "text": [
+              "auto_LiRPA provides GPU implementations of CROWN-style bound computation and also supports IBP. The α,β-CROWN verifier combines efficient bound propagation with branch-and-bound. Explore how batching and GPU operations improve runtime, while separating implementation speed from bound tightness.",
+              "auto_LiRPA 提供 CROWN 类界计算的 GPU 实现，同时支持 IBP；α,β-CROWN 验证器将高效界传播与分支定界结合。可进一步了解批处理与 GPU 运算如何改善运行时间，并区分实现速度与界的紧致程度。"
+            ],
+            "links": [
+              [
+                "auto_LiRPA · official code",
+                "auto_LiRPA · 官方代码",
+                "https://github.com/Verified-Intelligence/auto_LiRPA"
+              ],
+              [
+                "α,β-CROWN · official verifier",
+                "α,β-CROWN · 官方验证器",
+                "https://github.com/Verified-Intelligence/alpha-beta-CROWN"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "verification-search",
+          "title": [
+            "4. Branch-and-Bound: splitting, bounding, and pruning",
+            "4. Branch-and-Bound：分支、定界与剪枝"
+          ],
+          "intro": [
+            "Branch-and-bound is a search framework that can combine sound bounds with systematic splitting. Compare it with the case splits in Reluplex and the bound computation in CROWN.",
+            "分支定界是将可靠的界与系统性划分结合的搜索框架。可将它与 Reluplex 的分情况处理，以及 CROWN 的界计算联系起来比较。"
+          ],
+          "papers": [
+            "branch-and-bound"
+          ]
+        }
       ]
     },
     {
