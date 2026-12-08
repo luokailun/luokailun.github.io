@@ -1,0 +1,564 @@
+{
+  "verified_on": "2026-12-08",
+  "selection_note": "Reading levels, suggested pairings, and discussion questions are editorial guidance. Publication metadata and method descriptions were checked against the linked proceedings, author papers, or project pages.",
+  "groups": [
+    {
+      "id": "predicates",
+      "title": [
+        "Neural predicates & planning",
+        "神经／视觉谓词与规划"
+      ],
+      "intro": [
+        "How can learned perception support explicit predicates, abstract models, and planning? Start with NSRTs, then follow predicate invention to VisualPredicator.",
+        "如何让学习得到的感知能力支撑明确的谓词、抽象模型与规划？可从 NSRTs 入手，再了解谓词发明与 VisualPredicator。"
+      ],
+      "background": [
+        "Useful background: first-order logic, planning, and basic neural networks.",
+        "建议基础：一阶逻辑、智能规划与神经网络基础。"
+      ],
+      "papers": [
+        {
+          "id": "nsrt",
+          "short": "NSRTs",
+          "title": "Learning Neuro-Symbolic Relational Transition Models for Bilevel Planning",
+          "authors": "Rohan Chitnis et al.",
+          "venue": "IROS 2022",
+          "level": [
+            "Start here · intermediate",
+            "建议起点 · 中等"
+          ],
+          "focus": [
+            "Connect symbolic action descriptions with learned continuous models through a two-level planning process.",
+            "理解符号动作描述如何与学习得到的连续模型结合，并服务于双层规划。"
+          ],
+          "question": [
+            "Which parts are symbolic and which are neural? What enables transfer to tasks with more objects?",
+            "哪些部分是符号的，哪些部分是神经的？模型为什么能迁移到包含更多对象的任务？"
+          ],
+          "links": [
+            [
+              "Paper",
+              "论文",
+              "https://arxiv.org/abs/2105.14074"
+            ]
+          ],
+          "related": [
+            "predicate-invention",
+            "visualpredicator"
+          ]
+        },
+        {
+          "id": "predicate-invention",
+          "short": "Predicate Invention",
+          "title": "Predicate Invention for Bilevel Planning",
+          "authors": "Tom Silver et al.",
+          "venue": "AAAI 2023",
+          "level": [
+            "Intermediate",
+            "中等"
+          ],
+          "focus": [
+            "Study how a search over candidate predicates can be guided by their usefulness for planning.",
+            "理解如何搜索候选谓词，以及如何用它们对规划的实际帮助来指导选择。"
+          ],
+          "question": [
+            "What makes a predicate useful for planning, beyond classifying observed states correctly?",
+            "一个谓词除了正确区分已有状态，还需要满足什么条件才能帮助规划？"
+          ],
+          "links": [
+            [
+              "Author PDF",
+              "作者 PDF",
+              "https://rohanchitnis.com/papers/2023-AAAI-predicators.pdf"
+            ],
+            [
+              "arXiv",
+              "arXiv",
+              "https://arxiv.org/abs/2203.09634"
+            ]
+          ],
+          "related": [
+            "nsrt",
+            "visualpredicator"
+          ]
+        },
+        {
+          "id": "visualpredicator",
+          "short": "VisualPredicator",
+          "title": "VisualPredicator: Learning Abstract World Models with Neuro-Symbolic Predicates for Robot Planning",
+          "authors": "Yichao Liang et al.",
+          "venue": "ICLR 2025",
+          "level": [
+            "Recent work · intermediate",
+            "近期工作 · 中等"
+          ],
+          "focus": [
+            "Examine a first-order predicate language that combines neural and symbolic representations, and its use in learning abstract world models.",
+            "理解结合神经与符号表示的一阶谓词语言，以及它如何用于学习抽象世界模型。"
+          ],
+          "question": [
+            "How are predicates grounded in observations? Which experiments support interpretability and out-of-distribution generalization?",
+            "谓词如何与观测建立联系？哪些实验支撑可解释性与分布外泛化的结论？"
+          ],
+          "links": [
+            [
+              "Proceedings",
+              "正式论文",
+              "https://proceedings.iclr.cc/paper_files/paper/2025/hash/975db59bfa6eba2175a410f6afcecd99-Abstract-Conference.html"
+            ],
+            [
+              "PDF",
+              "PDF",
+              "https://proceedings.iclr.cc/paper_files/paper/2025/file/975db59bfa6eba2175a410f6afcecd99-Paper-Conference.pdf"
+            ],
+            [
+              "arXiv",
+              "arXiv",
+              "https://arxiv.org/abs/2410.23156"
+            ]
+          ],
+          "related": [
+            "predicate-invention",
+            "nsrt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "title": [
+        "Neural network verification",
+        "神经网络验证"
+      ],
+      "intro": [
+        "From constraints to certified bounds. For the α,β-CROWN line, read CROWN first, then choose α-CROWN or β-CROWN for a deeper study.",
+        "从约束求解到可证明的输出界。关注 α,β-CROWN 的同学，可先了解 CROWN，再选择 α-CROWN 或 β-CROWN 深入阅读。"
+      ],
+      "background": [
+        "Useful background: linear algebra, optimization, ReLU networks, and basic logic. The technical proofs are more demanding.",
+        "建议基础：线性代数、优化、ReLU 网络与逻辑基础。该组证明部分难度较高。"
+      ],
+      "tool": [
+        "https://github.com/Verified-Intelligence/alpha-beta-CROWN",
+        "α,β-CROWN · official implementation",
+        "α,β-CROWN · 官方实现"
+      ],
+      "papers": [
+        {
+          "id": "reluplex",
+          "short": "Reluplex",
+          "title": "Reluplex: An Efficient SMT Solver for Verifying Deep Neural Networks",
+          "authors": "Guy Katz et al.",
+          "venue": "CAV 2017",
+          "level": [
+            "Foundational · advanced",
+            "基础代表作 · 进阶"
+          ],
+          "focus": [
+            "Formulate a neural-network property as a constraint problem and follow how ReLU constraints are handled during verification.",
+            "将神经网络性质写成约束问题，理解验证过程中如何处理 ReLU 约束。"
+          ],
+          "question": [
+            "How does a proof over an input region differ from testing examples? What does a counterexample show?",
+            "对整个输入区域的证明与测试样例有什么区别？一个反例能说明什么？"
+          ],
+          "links": [
+            [
+              "Paper",
+              "论文",
+              "https://arxiv.org/abs/1702.01135"
+            ],
+            [
+              "Publisher",
+              "出版页面",
+              "https://doi.org/10.1007/978-3-319-63387-9_5"
+            ]
+          ],
+          "related": [
+            "crown"
+          ]
+        },
+        {
+          "id": "crown",
+          "short": "CROWN",
+          "title": "Efficient Neural Network Robustness Certification with General Activation Functions",
+          "authors": "Huan Zhang et al.",
+          "venue": "NeurIPS 2018",
+          "level": [
+            "Start here · advanced",
+            "建议起点 · 进阶"
+          ],
+          "focus": [
+            "Learn how sound bounds on activation functions can be propagated to certify robustness over an input region.",
+            "理解如何构造激活函数的可靠界，并通过界传播认证输入区域内的鲁棒性。"
+          ],
+          "question": [
+            "Can you work through the bounds of a small network and explain where looseness enters?",
+            "能否手算一个小网络的上下界，并说明松弛误差从哪里产生？"
+          ],
+          "links": [
+            [
+              "Proceedings",
+              "正式论文",
+              "https://proceedings.neurips.cc/paper_files/paper/2018/hash/d04863f100d59b3eb688a11f95b0ae60-Abstract.html"
+            ]
+          ],
+          "related": [
+            "alpha-crown",
+            "beta-crown"
+          ]
+        },
+        {
+          "id": "alpha-crown",
+          "short": "α-CROWN",
+          "title": "Fast and Complete: Enabling Complete Neural Network Verification with Rapid and Massively Parallel Incomplete Verifiers",
+          "authors": "Kaidi Xu et al.",
+          "venue": "ICLR 2021",
+          "level": [
+            "Advanced",
+            "进阶"
+          ],
+          "focus": [
+            "Study optimized linear bounds and their integration with branch-and-bound for complete verification.",
+            "理解线性界的优化，以及它们如何与分支定界结合，实现完备验证。"
+          ],
+          "question": [
+            "What is incomplete about a bound-based verifier, and what extra machinery is needed for completeness?",
+            "基于界的验证器为什么可能不完备？补足完备性需要哪些机制？"
+          ],
+          "links": [
+            [
+              "Paper",
+              "论文",
+              "https://arxiv.org/abs/2011.13824"
+            ],
+            [
+              "OpenReview",
+              "OpenReview",
+              "https://openreview.net/forum?id=nVZtXBI6LNn"
+            ]
+          ],
+          "related": [
+            "crown",
+            "beta-crown"
+          ]
+        },
+        {
+          "id": "beta-crown",
+          "short": "β-CROWN",
+          "title": "Beta-CROWN: Efficient Bound Propagation with Per-neuron Split Constraints for Neural Network Robustness Verification",
+          "authors": "Shiqi Wang et al.",
+          "venue": "NeurIPS 2021",
+          "level": [
+            "Advanced",
+            "进阶"
+          ],
+          "focus": [
+            "Understand how neuron split constraints are incorporated into bound propagation during branch-and-bound.",
+            "理解如何在分支定界过程中，将神经元分裂约束纳入界传播。"
+          ],
+          "question": [
+            "What information from a split can a verifier lose, and how does β-CROWN retain it?",
+            "验证器可能丢失分裂操作产生的什么信息？β-CROWN 如何保留这些信息？"
+          ],
+          "links": [
+            [
+              "Proceedings",
+              "正式论文",
+              "https://proceedings.neurips.cc/paper_files/paper/2021/hash/fac7fead96dafceaf80c1daffeae82a4-Abstract.html"
+            ]
+          ],
+          "related": [
+            "crown",
+            "alpha-crown"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neuro-symbolic",
+      "title": [
+        "Neuro-symbolic reasoning & concept graphs",
+        "神经符号推理与概念图"
+      ],
+      "intro": [
+        "Explore three interfaces between learning and explicit structure: logical predicates, executable programs, and object-relation graphs.",
+        "从三个角度理解学习与显式结构的结合：逻辑谓词、可执行程序，以及对象关系图。"
+      ],
+      "background": [
+        "Useful background: neural networks; basic probability and logic for DeepProbLog, or computer vision for the other two papers.",
+        "建议基础：神经网络；DeepProbLog 需概率与逻辑基础，另外两篇更适合具有计算机视觉背景的同学。"
+      ],
+      "papers": [
+        {
+          "id": "deepproblog",
+          "short": "DeepProbLog",
+          "title": "DeepProbLog: Neural Probabilistic Logic Programming",
+          "authors": "Robin Manhaeve et al.",
+          "venue": "NeurIPS 2018",
+          "level": [
+            "Start here · intermediate",
+            "建议起点 · 中等"
+          ],
+          "focus": [
+            "Use the digit-addition example to understand neural predicates, probabilistic logic, and learning through logical inference.",
+            "以数字相加示例为起点，理解神经谓词、概率逻辑，以及通过逻辑推理进行学习的机制。"
+          ],
+          "question": [
+            "How do neural predictions enter a logical program, and how is supervision propagated back?",
+            "神经网络预测如何进入逻辑程序？监督信号又如何反向传递？"
+          ],
+          "links": [
+            [
+              "Proceedings",
+              "正式论文",
+              "https://proceedings.neurips.cc/paper_files/paper/2018/hash/dc5d637ed5e62c36ecb73b654b05ba2a-Abstract.html"
+            ],
+            [
+              "Code",
+              "代码",
+              "https://github.com/ML-KULeuven/deepproblog"
+            ]
+          ],
+          "related": [
+            "nscl",
+            "visualpredicator"
+          ]
+        },
+        {
+          "id": "nscl",
+          "short": "NS-CL",
+          "title": "The Neuro-Symbolic Concept Learner: Interpreting Scenes, Words, and Sentences From Natural Supervision",
+          "authors": "Jiayuan Mao et al.",
+          "venue": "ICLR 2019",
+          "level": [
+            "Intermediate",
+            "中等"
+          ],
+          "focus": [
+            "Trace visual question answering from object representations to a symbolic program and its execution.",
+            "沿着对象表示、符号程序及程序执行，理解视觉问答的完整推理过程。"
+          ],
+          "question": [
+            "What can an execution trace explain, and how might perception errors still affect the answer?",
+            "执行轨迹能解释什么？感知错误又会怎样影响最终答案？"
+          ],
+          "links": [
+            [
+              "Project",
+              "项目主页",
+              "https://nscl.csail.mit.edu/"
+            ],
+            [
+              "PDF",
+              "PDF",
+              "https://nscl.csail.mit.edu/data/papers/2019ICLR-NSCL.pdf"
+            ]
+          ],
+          "related": [
+            "deepproblog",
+            "conceptgraphs"
+          ]
+        },
+        {
+          "id": "conceptgraphs",
+          "short": "ConceptGraphs",
+          "title": "ConceptGraphs: Open-Vocabulary 3D Scene Graphs for Perception and Planning",
+          "authors": "Qiao Gu et al.",
+          "venue": "ICRA 2024",
+          "level": [
+            "Accessible with vision background",
+            "视觉方向易入手"
+          ],
+          "focus": [
+            "Follow how foundation-model outputs are fused into 3D objects and relations for scene queries and planning.",
+            "理解如何将基础模型输出融合为三维对象及关系，并用于场景查询和规划。"
+          ],
+          "question": [
+            "What does the graph make explicit? Which perception or relation errors remain, and are any properties formally guaranteed?",
+            "图结构让哪些信息变得明确？感知与关系判断仍可能有哪些错误？是否存在形式化保证？"
+          ],
+          "links": [
+            [
+              "Project & paper",
+              "项目与论文",
+              "https://concept-graphs.github.io/"
+            ],
+            [
+              "arXiv",
+              "arXiv",
+              "https://arxiv.org/abs/2309.16650"
+            ],
+            [
+              "Code",
+              "代码",
+              "https://github.com/concept-graphs/concept-graphs"
+            ]
+          ],
+          "related": [
+            "nscl",
+            "visualpredicator"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "concept-models",
+      "title": [
+        "Concept Bottleneck Models",
+        "概念瓶颈模型（CBM）"
+      ],
+      "intro": [
+        "A direct route into explainable neural models: start with CBM, then compare concept embeddings, label-free concepts, or concept trustworthiness.",
+        "理解可解释神经模型的一条直接路径：先读 CBM，再结合概念嵌入、无概念标注学习或概念可信性工作进行比较。"
+      ],
+      "background": [
+        "Useful background: supervised learning, neural-network training, and basic experimental design.",
+        "建议基础：监督学习、神经网络训练与基本实验设计。"
+      ],
+      "papers": [
+        {
+          "id": "cbm",
+          "short": "CBM",
+          "title": "Concept Bottleneck Models",
+          "authors": "Pang Wei Koh et al.",
+          "venue": "ICML 2020",
+          "level": [
+            "Recommended first read",
+            "优先推荐入门"
+          ],
+          "focus": [
+            "Understand prediction through human-understandable concepts and interventions that edit predicted concept values.",
+            "理解如何通过人可理解的概念完成预测，以及如何通过修改概念值干预模型。"
+          ],
+          "question": [
+            "When does correcting a concept improve a prediction? What assumptions connect concept labels to meaningful explanations?",
+            "修正概念何时能够改善预测？概念标签要成为有意义的解释，需要哪些假设？"
+          ],
+          "links": [
+            [
+              "Proceedings & PDF",
+              "正式论文与 PDF",
+              "https://proceedings.mlr.press/v119/koh20a.html"
+            ]
+          ],
+          "related": [
+            "cem",
+            "label-free-cbm",
+            "concept-trustworthiness"
+          ]
+        },
+        {
+          "id": "cem",
+          "short": "CEM",
+          "title": "Concept Embedding Models: Beyond the Accuracy-Explainability Trade-Off",
+          "authors": "Mateo Espinosa Zarlenga et al.",
+          "venue": "NeurIPS 2022",
+          "level": [
+            "Intermediate",
+            "中等"
+          ],
+          "focus": [
+            "Compare scalar concept bottlenecks with richer concept embeddings, including their behavior under intervention.",
+            "比较标量概念瓶颈与更丰富的概念嵌入，关注两者在干预时的行为。"
+          ],
+          "question": [
+            "What information can an embedding retain beyond a concept label, and how should its interpretability be evaluated?",
+            "嵌入可以保留哪些超出概念标签的信息？应该如何评价其可解释性？"
+          ],
+          "links": [
+            [
+              "Proceedings",
+              "正式论文",
+              "https://proceedings.neurips.cc/paper_files/paper/2022/hash/867c06823281e506e8059f5c13a57f75-Abstract-Conference.html"
+            ],
+            [
+              "Code",
+              "代码",
+              "https://github.com/mateoespinosa/cem"
+            ]
+          ],
+          "related": [
+            "cbm",
+            "concept-trustworthiness"
+          ]
+        },
+        {
+          "id": "label-free-cbm",
+          "short": "Label-Free CBM",
+          "title": "Label-Free Concept Bottleneck Models",
+          "authors": "Tuomas Oikarinen et al.",
+          "venue": "ICLR 2023",
+          "level": [
+            "Intermediate",
+            "中等"
+          ],
+          "focus": [
+            "Study how a concept bottleneck can be built without manually labeling every training image with concepts.",
+            "理解如何在无需为每张训练图像人工标注概念的情况下，构建概念瓶颈模型。"
+          ],
+          "question": [
+            "Where do the concepts and their supervision come from? How would you check whether the learned concepts mean what their names suggest?",
+            "概念及其监督信号从何而来？如何验证学到的概念是否符合它们的名称含义？"
+          ],
+          "links": [
+            [
+              "OpenReview",
+              "OpenReview",
+              "https://openreview.net/forum?id=FlCg47MNvBA"
+            ],
+            [
+              "Author code",
+              "作者代码",
+              "https://github.com/Trustworthy-ML-Lab/Label-free-CBM"
+            ],
+            [
+              "arXiv",
+              "arXiv",
+              "https://arxiv.org/abs/2304.06129"
+            ]
+          ],
+          "related": [
+            "cbm",
+            "concept-trustworthiness"
+          ]
+        },
+        {
+          "id": "concept-trustworthiness",
+          "short": "Concept Trustworthiness",
+          "title": "On the Concept Trustworthiness in Concept Bottleneck Models",
+          "authors": "Qihan Huang et al.",
+          "venue": "AAAI 2024",
+          "level": [
+            "Critical follow-up · intermediate",
+            "批判性延伸 · 中等"
+          ],
+          "focus": [
+            "Examine whether a named visual concept is actually predicted from the image evidence associated with that concept.",
+            "考察具名视觉概念的预测，是否真正依赖与该概念相对应的图像证据。"
+          ],
+          "question": [
+            "Can a model predict a concept accurately for the wrong reason? Design a small test that could reveal this failure.",
+            "模型能否因为错误的依据而准确预测概念？设计一个能揭示这种问题的小测试。"
+          ],
+          "links": [
+            [
+              "Proceedings PDF",
+              "正式论文 PDF",
+              "https://ojs.aaai.org/index.php/AAAI/article/download/30109/31958"
+            ],
+            [
+              "arXiv",
+              "arXiv",
+              "https://arxiv.org/abs/2403.14349"
+            ]
+          ],
+          "related": [
+            "cbm",
+            "label-free-cbm"
+          ]
+        }
+      ]
+    }
+  ]
+}

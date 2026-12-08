@@ -1,0 +1,48 @@
+.affiliation strong{color:var(--ink);font-weight:600}
+.affiliation sup{font-size:.7em}
+.opportunity-callout{margin:32px 0 0;padding:24px 26px;border:1px solid #c9dce3;border-radius:9px;background:var(--wash);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.opportunity-callout h2{font-family:var(--sans);font-size:19px;letter-spacing:0;font-weight:650}
+.opportunity-callout p{font-size:14px;color:var(--muted);margin:9px 0 0;max-width:660px}
+.guide-link{font-size:14px;font-weight:650;white-space:nowrap}
+.recruit-hero{padding:50px 0 32px;max-width:870px}
+.eyebrow{color:var(--blue);font-size:12px;letter-spacing:.12em;font-weight:700;margin:0 0 16px}
+.recruit-hero h1{font-size:48px;letter-spacing:-1px;line-height:1.15;margin-bottom:22px}
+.recruit-hero .lead{font-size:19px;line-height:1.75}
+.recruit-jump{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:24px;font-size:14px}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.principle{border-top:2px solid var(--blue);padding-top:16px}
+.principle p{font-size:14px;color:var(--muted);margin:10px 0 0}
+.preparation{background:var(--wash);border:1px solid var(--line);border-radius:9px;padding:25px 28px;margin-bottom:24px}
+.preparation h3{font-size:20px;margin-bottom:12px}
+.preparation p:last-child{margin-bottom:0}
+.report-points{padding-left:23px;margin:20px 0 0}
+.report-points li{padding-left:5px;margin:14px 0}
+.report-points strong{display:block;margin-bottom:3px}
+.report-points li>span{font-size:14px;color:var(--muted)}
+.reading-routes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:24px 0}
+.reading-route{display:block;border:1px solid var(--line);border-radius:7px;padding:16px 19px;color:var(--ink)}
+.reading-route:hover{border-color:var(--blue);background:var(--wash);text-decoration:none}
+.reading-route strong{display:block;font-size:15px;color:var(--blue)}
+.reading-route .route-detail{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.reading-group{padding:36px 0;border-top:1px solid var(--line)}
+.reading-group h3.group-title{font-size:25px;font-family:var(--serif);font-weight:500;letter-spacing:-.4px;margin-bottom:13px}
+.group-intro{max-width:850px;font-size:15px;margin-bottom:8px}
+.group-background{font-size:13px;color:var(--muted);margin-bottom:20px}
+.reading-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.reading-card{border:1px solid var(--line);border-radius:8px;padding:22px;min-width:0;display:flex;flex-direction:column}
+.reading-level{font-size:11px;font-weight:650;color:var(--blue);margin-bottom:10px}
+.reading-card h4{font-size:17px;line-height:1.45;margin:0 0 9px;font-weight:650}
+.reading-meta{font-size:12px;color:var(--muted);margin:0 0 14px}
+.reading-focus{font-size:14px;line-height:1.65;margin:0 0 12px}
+.reading-question{font-size:13px;line-height:1.65;color:var(--muted);border-left:2px solid #c9dce3;padding-left:12px;margin:0 0 15px}
+.reading-card .paper-links{margin-top:auto;padding-top:3px;font-size:13px;gap:7px 16px}
+.related-reading{font-size:12px;line-height:1.6;color:var(--muted);margin:14px 0 0}
+.related-reading a{display:inline-block}
+.reading-tool{font-size:13px;margin-bottom:20px}
+.reading-note{font-size:13px;color:var(--muted)}
+.recruit-contact{border-top:1px solid var(--line)}
+.recruit-contact .contact-address{font-size:20px;margin:18px 0 14px;overflow-wrap:anywhere}
+.recruit-contact .lab-name{color:var(--muted);font-size:14px;margin:0}
+@media(max-width:800px){.opportunity-callout{grid-template-columns:1fr;gap:15px}.principles{gap:18px}.reading-card{padding:18px}.recruit-hero h1{font-size:42px}}
+@media(max-width:560px){.opportunity-callout{padding:20px;margin-top:24px}.opportunity-callout h2{font-size:18px}.recruit-hero{padding:36px 0 22px}.recruit-hero h1{font-size:36px}.recruit-hero .lead{font-size:16px}.eyebrow{font-size:10px;letter-spacing:.06em}.recruit-jump{gap:9px 20px;font-size:13px}.principles,.reading-routes,.reading-grid{grid-template-columns:1fr}.principles{gap:24px}.preparation{padding:20px}.preparation h3{font-size:18px}.preparation p{font-size:14px}.reading-group{padding:28px 0}.reading-group h3.group-title{font-size:23px}.reading-card h4{font-size:16px}.reading-card{padding:19px}.recruit-contact .contact-address{font-size:18px}}
+@media print{.recruit-jump,.reading-routes{display:none}.reading-card{break-inside:avoid}.reading-grid{grid-template-columns:1fr}.recruit-hero{padding-top:0}}
